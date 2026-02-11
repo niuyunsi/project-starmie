@@ -1,0 +1,95 @@
+import { WishData, CalculatedStats } from "../types";
+import { formatNumber } from "../utils/calculate-stats";
+
+interface StatsOverviewProps {
+  data: WishData;
+  calculatedStats: CalculatedStats;
+}
+
+export default function StatsOverview({ data, calculatedStats }: StatsOverviewProps) {
+  const { gachaData } = data;
+  const { all, role } = gachaData;
+  
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      {/* Overall Stats */}
+      <StatCard
+        title="Total Wishes"
+        value={all.allGachaSum.toString()}
+        subtitle={`${all.allGoldSum} golden`}
+        color="bg-blue-50 border-blue-200"
+      />
+      
+      <StatCard
+        title="Average Pity"
+        value={formatNumber(all.allListAvgGoldGacha)}
+        subtitle={`Miss rate: ${formatNumber(all.allMissPercent * 100)}%`}
+        color="bg-purple-50 border-purple-200"
+      />
+      
+      <StatCard
+        title="Character Wishes"
+        value={role.rolePoolGachaSum.toString()}
+        subtitle={`${role.roleGoldSum} 5-stars`}
+        color="bg-green-50 border-green-200"
+      />
+      
+      <StatCard
+        title="Character Avg"
+        value={formatNumber(role.avgRoleGachaNum)}
+        subtitle={`Limited: ${formatNumber(role.avgLimitRoleGachaNum)}`}
+        color="bg-yellow-50 border-yellow-200"
+      />
+      
+      {/* Calculated Stats */}
+      <StatCard
+        title="50/50 Win Rate"
+        value={`${formatNumber(calculatedStats.fiftyFiftyWinRate)}%`}
+        subtitle={`${role.limitRoleSum} limited chars`}
+        color="bg-pink-50 border-pink-200"
+      />
+      
+      {calculatedStats.luckiestPull && (
+        <StatCard
+          title="Luckiest Pull"
+          value={calculatedStats.luckiestPull.name}
+          subtitle={`${calculatedStats.luckiestPull.num} wishes`}
+          color="bg-emerald-50 border-emerald-200"
+        />
+      )}
+      
+      {calculatedStats.unluckiestPull && (
+        <StatCard
+          title="Unluckiest Pull"
+          value={calculatedStats.unluckiestPull.name}
+          subtitle={`${calculatedStats.unluckiestPull.num} wishes`}
+          color="bg-red-50 border-red-200"
+        />
+      )}
+      
+      <StatCard
+        title="Already Owned"
+        value={role.roleAlready.toString()}
+        subtitle="Lost 50/50s"
+        color="bg-orange-50 border-orange-200"
+      />
+    </div>
+  );
+}
+
+interface StatCardProps {
+  title: string;
+  value: string;
+  subtitle: string;
+  color: string;
+}
+
+function StatCard({ title, value, subtitle, color }: StatCardProps) {
+  return (
+    <div className={`p-4 rounded-lg border-2 ${color}`}>
+      <h3 className="text-sm font-medium text-gray-600 mb-1">{title}</h3>
+      <p className="text-2xl font-bold text-gray-900 mb-1">{value}</p>
+      <p className="text-xs text-gray-500">{subtitle}</p>
+    </div>
+  );
+}
