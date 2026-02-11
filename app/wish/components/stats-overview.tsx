@@ -1,11 +1,21 @@
 import Image from "next/image";
-import { WishData, CalculatedStats } from "../types";
+import { WishData, CalculatedStats, Pull } from "../types";
 import { formatNumber } from "../utils/calculate-stats";
 import { getCharacterAvatar } from "../data/characters";
 
 interface StatsOverviewProps {
   data: WishData;
   calculatedStats: CalculatedStats;
+}
+
+function generateUnluckySubtitle(pull: Pull): string {
+  // Show pity count and total cost spent on this pull
+  // If total cost suggests 50/50 was lost (cost >> num, meaning you had to continue pulling)
+  if (pull.isLimit && pull.cost > pull.num + 50) {
+    // cost significantly higher than num indicates 50/50 was likely lost
+    return `Pity: ${pull.num} | Total: ${pull.cost} (50/50 lost)`;
+  }
+  return `Pity: ${pull.num} | Total: ${pull.cost}`;
 }
 
 export default function StatsOverview({ data, calculatedStats }: StatsOverviewProps) {
@@ -55,7 +65,7 @@ export default function StatsOverview({ data, calculatedStats }: StatsOverviewPr
         <StatCard
           title="Luckiest Pull"
           value={calculatedStats.luckiestPull.name}
-          subtitle={`${calculatedStats.luckiestPull.num} wishes`}
+          subtitle={`Pity: ${calculatedStats.luckiestPull.num} | Total: ${calculatedStats.luckiestPull.cost}`}
           color="bg-emerald-50 border-emerald-200"
           avatar={getCharacterAvatar(calculatedStats.luckiestPull.name)}
         />
@@ -65,7 +75,7 @@ export default function StatsOverview({ data, calculatedStats }: StatsOverviewPr
         <StatCard
           title="Unluckiest Pull"
           value={calculatedStats.unluckiestPull.name}
-          subtitle={`${calculatedStats.unluckiestPull.num} wishes`}
+          subtitle={generateUnluckySubtitle(calculatedStats.unluckiestPull)}
           color="bg-red-50 border-red-200"
           avatar={getCharacterAvatar(calculatedStats.unluckiestPull.name)}
         />

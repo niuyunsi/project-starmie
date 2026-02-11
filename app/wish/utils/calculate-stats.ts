@@ -15,10 +15,10 @@ export function calculateStats(data: WishData): CalculatedStats {
   
   if (pulls.length > 0) {
     luckiestPull = pulls.reduce((min, pull) => 
-      pull.num < min.num ? pull : min
+      pull.cost < min.cost ? pull : min
     );
     unluckiestPull = pulls.reduce((max, pull) => 
-      pull.num > max.num ? pull : max
+      pull.cost > max.cost ? pull : max
     );
   }
   
