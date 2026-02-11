@@ -6,6 +6,9 @@ import { calculateStats } from "./utils/calculate-stats";
 import DataImporter from "./components/data-importer";
 import StatsOverview from "./components/stats-overview";
 import PullHistoryTable from "./components/pull-history-table";
+import PityDistributionChart from "./components/pity-distribution-chart";
+import RarityBreakdownChart from "./components/rarity-breakdown-chart";
+import PullCostTrendChart from "./components/pull-cost-trend-chart";
 
 export default function WishPage() {
   const [wishData, setWishData] = React.useState<WishData | null>(null);
@@ -31,11 +34,23 @@ export default function WishPage() {
         <>
           <StatsOverview data={wishData} calculatedStats={calculatedStats} />
           
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <PityDistributionChart pulls={wishData.gachaData.role.roleOutGoldCount} />
+            <RarityBreakdownChart pulls={wishData.gachaData.role.roleOutGoldCount} />
+          </div>
+          
+          <PullCostTrendChart pulls={wishData.gachaData.role.roleOutGoldCount} />
+          
           <PullHistoryTable pulls={wishData.gachaData.role.roleOutGoldCount} />
           
           {wishData.gachaData.lightCone && (
             <div className="mt-6">
               <h2 className="text-2xl font-bold mb-4">Light Cone Wishes</h2>
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+                <PityDistributionChart pulls={wishData.gachaData.lightCone.lightConeOutGoldCount} />
+                <RarityBreakdownChart pulls={wishData.gachaData.lightCone.lightConeOutGoldCount} />
+              </div>
+              <PullCostTrendChart pulls={wishData.gachaData.lightCone.lightConeOutGoldCount} />
               <PullHistoryTable pulls={wishData.gachaData.lightCone.lightConeOutGoldCount} />
             </div>
           )}
