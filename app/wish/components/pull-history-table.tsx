@@ -1,8 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Pull } from "../types";
 import { getPityColor } from "../utils/calculate-stats";
+import { getCharacterAvatar } from "../data/characters";
 
 interface PullHistoryTableProps {
   pulls: Pull[];
@@ -81,13 +83,33 @@ export default function PullHistoryTable({ pulls }: PullHistoryTableProps) {
             </tr>
           </thead>
           <tbody className="bg-white divide-y divide-gray-200">
-            {filteredPulls.map((pull, index) => (
+            {filteredPulls.map((pull, index) => {
+              const avatarUrl = getCharacterAvatar(pull.name);
+              return (
               <tr key={index} className="hover:bg-gray-50">
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                   {index + 1}
                 </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
-                  {pull.name}
+                <td className="px-6 py-4 whitespace-nowrap">
+                  <div className="flex items-center gap-3">
+                    {avatarUrl ? (
+                      <Image
+                        src={avatarUrl}
+                        alt={pull.name}
+                        width={40}
+                        height={40}
+                        className="rounded-full object-cover"
+                        onError={(e) => {
+                          (e.target as HTMLImageElement).style.display = "none";
+                        }}
+                      />
+                    ) : (
+                      <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-xs text-gray-500">
+                        ?
+                      </div>
+                    )}
+                    <span className="text-sm font-medium text-gray-900">{pull.name}</span>
+                  </div>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm">
                   {pull.isLimit ? (
@@ -107,7 +129,8 @@ export default function PullHistoryTable({ pulls }: PullHistoryTableProps) {
                   {pull.cost}
                 </td>
               </tr>
-            ))}
+            );
+            })}
           </tbody>
         </table>
       </div>

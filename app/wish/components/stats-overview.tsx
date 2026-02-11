@@ -1,5 +1,7 @@
+import Image from "next/image";
 import { WishData, CalculatedStats } from "../types";
 import { formatNumber } from "../utils/calculate-stats";
+import { getCharacterAvatar } from "../data/characters";
 
 interface StatsOverviewProps {
   data: WishData;
@@ -55,6 +57,7 @@ export default function StatsOverview({ data, calculatedStats }: StatsOverviewPr
           value={calculatedStats.luckiestPull.name}
           subtitle={`${calculatedStats.luckiestPull.num} wishes`}
           color="bg-emerald-50 border-emerald-200"
+          avatar={getCharacterAvatar(calculatedStats.luckiestPull.name)}
         />
       )}
       
@@ -64,6 +67,7 @@ export default function StatsOverview({ data, calculatedStats }: StatsOverviewPr
           value={calculatedStats.unluckiestPull.name}
           subtitle={`${calculatedStats.unluckiestPull.num} wishes`}
           color="bg-red-50 border-red-200"
+          avatar={getCharacterAvatar(calculatedStats.unluckiestPull.name)}
         />
       )}
       
@@ -82,11 +86,26 @@ interface StatCardProps {
   value: string;
   subtitle: string;
   color: string;
+  avatar?: string;
 }
 
-function StatCard({ title, value, subtitle, color }: StatCardProps) {
+function StatCard({ title, value, subtitle, color, avatar }: StatCardProps) {
   return (
     <div className={`p-4 rounded-lg border-2 ${color}`}>
+      {avatar && (
+        <div className="mb-2 flex justify-center">
+          <Image
+            src={avatar}
+            alt={value}
+            width={48}
+            height={48}
+            className="rounded-full object-cover"
+            onError={(e) => {
+              (e.target as HTMLImageElement).style.display = "none";
+            }}
+          />
+        </div>
+      )}
       <h3 className="text-sm font-medium text-gray-600 mb-1">{title}</h3>
       <p className="text-2xl font-bold text-gray-900 mb-1">{value}</p>
       <p className="text-xs text-gray-500">{subtitle}</p>

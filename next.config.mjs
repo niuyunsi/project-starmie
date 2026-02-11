@@ -6,6 +6,10 @@ const nextConfig = {
         protocol: "https",
         hostname: "random.dog",
       },
+      {
+        protocol: "https",
+        hostname: "raw.githubusercontent.com",
+      },
     ],
   },
   output: "standalone",
